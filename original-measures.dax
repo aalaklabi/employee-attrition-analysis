@@ -1,0 +1,34 @@
+// Original case-study measures. Table names refer to the aggregate Power BI model.
+
+// Facts
+حجم عينة الموظفين =
+SUM('Facts'[Employees])
+
+// Facts
+حالات المغادرة =
+SUM('Facts'[Left])
+
+// Facts
+مجموع درجات الرضا =
+SUM('Facts'[Satisfaction])
+
+// Facts
+نسبة المغادرة في العينة =
+DIVIDE([حالات المغادرة], [حجم عينة الموظفين])
+
+// Facts
+متوسط الرضا من 4 =
+DIVIDE([مجموع درجات الرضا], [حجم عينة الموظفين])
+
+// Facts
+مع عمل إضافي =
+CALCULATE([نسبة المغادرة في العينة],KEEPFILTERS('Overtime'[Overtime]="عمل إضافي"))
+
+// Facts
+دون عمل إضافي =
+CALCULATE([نسبة المغادرة في العينة],KEEPFILTERS('Overtime'[Overtime]="دون عمل إضافي"))
+
+// Facts
+لون نسبة المغادرة =
+IF(ISBLANK([نسبة المغادرة في العينة]),"#FFFFFF",
+          SWITCH(TRUE(),[نسبة المغادرة في العينة]>=0.28,"#E6CADF",[نسبة المغادرة في العينة]>=0.16,"#DDD1EB","#DBEBEA"))
